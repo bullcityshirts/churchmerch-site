@@ -38,7 +38,7 @@ FOOTER = f"""<footer class="site-footer"><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="index.html">{LOGO.format(n='f')}<span class="brand-name">Church Merch</span></a>
 <p style="margin-top:16px;max-width:26em">Custom shirts, hoodies, swag boxes and promo products for churches and ministries. Printed in Durham, NC. Shipped anywhere in the US.</p></div>
-<div><h4>Explore</h4><a href="index.html#make">What we make</a><a href="work.html">Our work</a><a href="boxes.html">Welcome boxes</a><a href="faq.html">FAQ</a><a href="promo.html">Promo store</a><a href="quote.html">Get a quote</a></div>
+<div><h4>Explore</h4><a href="index.html#make">What we make</a><a href="work.html">Our work</a><a href="boxes.html">Welcome boxes</a><a href="faq.html">FAQ</a><a href="promo.html">Promo store</a><a href="mocknecks.html">Monogrammed mocknecks</a><a href="quote.html">Get a quote</a></div>
 <div><h4>Say hey</h4><a href="{EMAIL_HREF}">{EMAIL_SHOW}</a><a href="{PHONE_HREF}">{PHONE_SHOW}</a><a href="https://www.instagram.com/churchmrch">Instagram</a><a href="https://www.facebook.com/churchmrch">Facebook</a><span>Durham, North Carolina</span></div>
 </div>
 <div class="legal"><span>&copy; 2026 Church Merch. A Moody Capital LLC company.</span><span>Made for the Church.</span></div>
@@ -409,6 +409,55 @@ page("order", "Design Your Church Shirt: Live Mockup & Order | Church Merch",
      "Pick a shirt and color, upload your church logo and see a live mockup. Same-day proof and price, no minimums. From Church Merch in Durham, NC.",
      order_body)
 
+# ---------------- Monogrammed mocknecks (prices, stock and thread colors live in site/mockneck.json) ----------------
+MK = json.loads((OUT / "mockneck.json").read_text())
+ini = lambda k, label: f'<label data-ini-wrap="{k}">{label}<input data-ini="{k}" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="{label} initial"></label>'
+mock_body = f"""
+<section style="padding-bottom:72px"><div class="wrap">
+<div id="mk-paid" class="form" style="text-align:center;margin-top:56px" hidden>
+  <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">You're all set!</h1>
+  <p class="lede" style="margin:0 auto">Your order is in and your receipt is on its way by email. We'll get stitching, and it'll be ready in 10–14 days.</p>
+  <div class="btn-row" style="justify-content:center"><a class="btn btn-gold" href="mocknecks.html">Make another one</a><a class="btn btn-ghost" href="index.html">Back home</a></div>
+</div>
+<div id="mk-shop">
+<div class="mk-head"><h1>Your initials. Your mockneck. ${MK["price"]}.</h1>
+<p class="lede">Soft, midweight fleece with your monogram stitched on the left chest. Embroidery's included.</p></div>
+<div class="cmd">
+  <div class="cmd-stage-wrap">
+    <div class="mk-stage"><span id="mk-sample">Sample initials</span>
+    <svg id="mk-svg" viewBox="0 60 1000 1130" role="img" aria-label="Mockneck preview">
+      <defs><pattern id="mk-stitch" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 5H26M0 18H26" stroke="#000" stroke-opacity=".2" stroke-width="5"/><path d="M0 11H26M0 24H26" stroke="#fff" stroke-opacity=".28" stroke-width="4"/></pattern></defs>
+      <image id="mk-photo" width="1000" height="1250" href="{MK["colors"]["Natural"]["photo"]}"/>
+      <g transform="translate(596 352) scale(1.02)"><g id="mk-mono"></g></g>
+    </svg></div>
+    <div class="cmd-views"><button type="button" class="cmd-view on" data-zoom="full" aria-pressed="true">Full view</button><button type="button" class="cmd-view" data-zoom="close" aria-pressed="false">Up close</button></div>
+  </div>
+  <div class="cmd-panel" id="mk-panel" style="scroll-margin-top:84px">
+    <div class="cmd-step"><h3>Your initials</h3><div class="mk-inis">{ini("F","First")}{ini("M","Middle")}{ini("L","Last")}{ini("S","Your letter")}</div><p class="cmd-note" id="mk-order"></p></div>
+    <div class="cmd-step"><h3>Pick your design</h3><div class="mk-styles" id="mk-styles"></div></div>
+    <div class="cmd-step"><h3>Sweatshirt color</h3><div class="mk-opts" id="mk-colors"></div></div>
+    <div class="cmd-step"><h3>Thread color</h3><div class="mk-opts" id="mk-threads"></div></div>
+    <div class="cmd-step"><h3>Size</h3><div class="mk-sizes" id="mk-sizes"></div><p class="cmd-note">Unisex sizing.</p></div>
+    <div class="cmd-step">
+      <div id="mk-bag" hidden><h3>In your bag</h3><ul id="mk-bag-list"></ul></div>
+      <div class="mk-deliver" role="radiogroup" aria-label="Delivery">
+        <label><input type="radio" name="mk-delivery" value="ship" checked>Ship it to me (${MK["shipping"]} flat, however many you order)</label>
+        <label><input type="radio" name="mk-delivery" value="pickup">I'll pick it up in Durham (free)</label></div>
+      <div class="cmd-summary"><div class="cmd-row"><span id="mk-count"></span><b id="mk-sub"></b></div><div class="cmd-row"><span id="mk-ship-label"></span><b id="mk-ship"></b></div><div class="cmd-row cmd-total"><span style="color:inherit">Total</span><b id="mk-total"></b></div></div>
+      <button type="button" class="btn btn-gold mk-go" id="mk-go">Check out</button>
+      <button type="button" class="btn btn-ghost mk-go" id="mk-more">Add another sweatshirt</button>
+      <div class="cmd-err" id="mk-err" role="alert"></div>
+      <p class="cmd-note">Double-check your letters. We stitch exactly what you enter. Ready in 10–14 days.</p>
+    </div>
+  </div>
+</div></div>
+</div></section>
+<script src="monograms.js"></script><script src="mocknecks.js"></script>
+"""
+page("mocknecks", "Monogrammed Mockneck Sweatshirts, $45 | Church Merch",
+     "Pick a monogram style, add your initials and see it on the sweatshirt before you buy. Embroidered mocknecks in Black or Natural, S to 3XL, $45.",
+     mock_body)
+
 # ---------------- 404 ----------------
 page("404", "Page not found | Church Merch", "That page wandered off.",
      """<section class="section cta-band"><div class="wrap"><div class="eyebrow">404</div><h1>This page wandered off.</h1>
@@ -418,7 +467,7 @@ page("404", "Page not found | Church Merch", "That page wandered off.",
 # ---------------- Static extras ----------------
 (OUT / "favicon.svg").write_text(LOGO.format(n="i").replace('class="brand-mark" ', 'xmlns="http://www.w3.org/2000/svg" '))
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-urls = ["/", "/order", "/boxes", "/work", "/faq", "/quote", "/promo"]
+urls = ["/", "/order", "/boxes", "/work", "/faq", "/quote", "/promo", "/mocknecks"]
 (OUT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>2026-11-21</lastmod></url>\n" for u in urls)
@@ -430,5 +479,5 @@ urls = ["/", "/order", "/boxes", "/work", "/faq", "/quote", "/promo"]
 (OUT / "llms.txt").write_text(
     "# Church Merch\n\n> Custom shirts, hoodies, swag boxes and promo products for churches and ministries. "
     "Designed, printed (full color printing, screen printing), embroidered, packed and shipped from Durham, North Carolina. Ships nationwide via UPS.\n\n"
-    f"- [What we make]({SITE}/#make)\n- [Our work]({SITE}/work)\n- [FAQ]({SITE}/faq)\n- [Get a quote]({SITE}/quote)\n- [Promo store]({SITE}/promo)\n")
+    f"- [What we make]({SITE}/#make)\n- [Our work]({SITE}/work)\n- [FAQ]({SITE}/faq)\n- [Get a quote]({SITE}/quote)\n- [Promo store]({SITE}/promo)\n- [Monogrammed mocknecks, $45]({SITE}/mocknecks)\n")
 print("built", sorted(p.name for p in OUT.iterdir()))
