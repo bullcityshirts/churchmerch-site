@@ -1,6 +1,6 @@
 {
   "price": 45,
-  "shipping": 8,
+  "shipping": 7,
   "sales_start": "2026-12-23T00:00:00Z",
   "sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
   "colors": {
