@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monogrammed Mockneck, $45 | Bull City Shirts</title>
+<meta name="description" content="Type your initials, pick a style and see it on the sweatshirt. Embroidered mocknecks in Black or Natural, S to 3XL, $45. Made in Durham, NC.">
+<meta property="og:title" content="Monogrammed Mockneck, $45 | Bull City Shirts"><meta property="og:type" content="product">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css">
+</head><body>
+<header class="top"><nav aria-label="Main"><a href="https://www.bullcityshirts.com/">Home</a><a href="https://www.bullcityshirts.com/shop">Shop</a><a href="https://www.bullcityshirts.com/dtf">DTF Supplies</a><a href="https://www.bullcityshirts.com/contact">Contact</a></nav>
+<a class="logo" href="https://www.bullcityshirts.com/"><img src="https://images.squarespace-cdn.com/content/v1/6478db2a6b91c60d7ce2aaa8/2ea75bb1-329d-4fbd-94a0-f8eee13feea4/center+Landscape+logo.png?format=750w" alt="Bull City Shirts" width="218" height="130"></a></header>
+<main>
+<div id="mk-paid" class="paid" hidden><h1>You're all set!</h1><p>Your order is in and your receipt is on its way by email. We'll get stitching, and it'll be ready in 10–14 days.</p><p><a class="btn dark" href="./">Make another one</a></p></div>
+<div id="mk-shop" class="shop">
+  <div class="stage-wrap">
+    <div class="mk-stage"><span id="mk-sample">Sample initials</span>
+    <svg id="mk-svg" viewBox="0 60 1000 1130" role="img" aria-label="Mockneck preview">
+      <defs><pattern id="mk-stitch" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 5H26M0 18H26" stroke="#000" stroke-opacity=".2" stroke-width="5"/><path d="M0 11H26M0 24H26" stroke="#fff" stroke-opacity=".28" stroke-width="4"/></pattern></defs>
+      <image id="mk-photo" width="1000" height="1250" href="img/natural.jpg"/>
+      <g transform="translate(590 340) scale(1.1)"><g id="mk-mono"></g></g>
+    </svg></div>
+    <div class="views"><button type="button" class="on" data-zoom="full" aria-pressed="true">Full view</button><button type="button" data-zoom="close" aria-pressed="false">Up close</button></div>
+  </div>
+  <div class="panel" id="mk-panel">
+    <h1>Monogrammed Mockneck</h1><p class="price">$45</p>
+    <p class="intro">Your initials, stitched 4" on the left chest of a soft fleece mockneck. Embroidery is included.</p>
+    <section><h2>Your initials</h2><div class="mk-inis">
+      <label data-ini-wrap="F">First<input data-ini="F" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="First initial"></label>
+      <label data-ini-wrap="M">Middle<input data-ini="M" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Middle initial"></label>
+      <label data-ini-wrap="L">Last<input data-ini="L" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Last initial"></label>
+      <label data-ini-wrap="S" hidden>Your letter<input data-ini="S" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your letter"></label></div>
+      <p class="note" id="mk-order"></p></section>
+    <section><h2>Style</h2><div class="mk-styles" id="mk-styles"></div></section>
+    <section><h2>Sweatshirt color</h2><div class="mk-opts" id="mk-colors"></div></section>
+    <section><h2>Thread color</h2><div class="mk-opts" id="mk-threads"></div></section>
+    <section><h2>Size</h2><div class="mk-sizes" id="mk-sizes"></div><p class="note">Unisex sizing.</p></section>
+    <section>
+      <div id="mk-bag" hidden><h2>In your bag</h2><ul id="mk-bag-list"></ul></div>
+      <div class="mk-deliver" role="radiogroup" aria-label="Delivery">
+        <label><input type="radio" name="mk-delivery" value="ship" checked>Ship it to me ($8 flat, however many you order)</label>
+        <label><input type="radio" name="mk-delivery" value="pickup">I'll pick it up in Durham (free)</label></div>
+      <div class="sum"><div><span id="mk-count"></span><span id="mk-sub"></span></div><div><span id="mk-ship-label"></span><span id="mk-ship"></span></div><div class="tot"><span>Total</span><span id="mk-total"></span></div></div>
+      <button type="button" class="btn dark" id="mk-go">Check out</button><button type="button" class="btn" id="mk-more">Add another sweatshirt</button>
+      <div class="err" id="mk-err" role="alert"></div>
+      <p class="note">Double-check your letters. We stitch exactly what you enter. Ready in 10–14 days.</p>
+    </section>
+  </div>
+</div></main>
+<footer>Bull City Shirts, Durham, NC · <a href="tel:+19198641603">(919) 864-1603</a></footer>
+<script src="monograms.js"></script><script src="mocknecks.js"></script>
+</body></html>

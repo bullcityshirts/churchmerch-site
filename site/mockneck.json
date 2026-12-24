@@ -1,0 +1,20 @@
+{
+  "price": 45,
+  "shipping": 8,
+  "sales_start": "2026-12-23T00:00:00Z",
+  "sizes": ["S", "M", "L", "XL", "2XL", "3XL"],
+  "colors": {
+    "Black": { "hex": "#1b1c1e", "photo": "img/black.jpg", "threads": ["Cream", "White", "Gold", "Red"],
+      "stock": { "S": 0, "M": 4, "L": 4, "XL": 7, "2XL": 3, "3XL": 3 } },
+    "Natural": { "hex": "#efe6d0", "photo": "img/natural.jpg", "threads": ["Black", "Navy", "Burgundy", "Forest", "Gold"],
+      "stock": { "S": 3, "M": 4, "L": 7, "XL": 7, "2XL": 4, "3XL": 3 } }
+  },
+  "threads": { "Cream": "#F3E9D2", "White": "#FFFFFF", "Gold": "#D9A021", "Red": "#C8202F", "Black": "#1A1A1A", "Navy": "#1D2C52", "Burgundy": "#6E1A2D", "Forest": "#21472F" },
+  "styles": {
+    "circle":  { "name": "Circle",  "order": "FLM" },
+    "script":  { "name": "Script",  "order": "FLM" },
+    "classic": { "name": "Classic", "order": "FLM" },
+    "varsity": { "name": "Varsity", "order": "FML" },
+    "single":  { "name": "Single",  "order": "S" }
+  }
+}
